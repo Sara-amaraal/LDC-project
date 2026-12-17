@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+  #flip, img { width: 100%; height: 100%; }
+  img { object-fit: contain; object-position: bottom; transform-origin: 50% 100%; cursor: grab; }
+  .walk img  { animation: waddle .4s ease-in-out infinite alternate; }
+  .idle img  { animation: breathe 1.6s ease-in-out infinite alternate; }
+  .climb img { animation: waddle .5s ease-in-out infinite alternate; }
+  .fall img  { transform: scale(.94, 1.04); }
+  .drag img  { animation: waddle .25s ease-in-out infinite alternate; transform-origin: 50% 20%; cursor: grabbing; }
+  .chase img { animation: waddle .2s ease-in-out infinite alternate; }
+  .hang img  { animation: waddle .5s ease-in-out infinite alternate; transform-origin: 50% 10%; }
+  .sleep img { animation: snore 2.5s ease-in-out infinite alternate; }
+  #zzz { display: none; position: fixed; top: 8px; right: 12px; font: bold 22px sans-serif;
+         color: #333; text-shadow: 0 0 3px #fff; pointer-events: none; }
+  .sleep #zzz { display: block; }
+  @keyframes snore { from { transform: scaleY(.72) rotate(7deg); } to { transform: scaleY(.66) rotate(7deg); } }
+  @keyframes waddle  { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  @keyframes breathe { to { transform: scaleY(.96); } }
+</style>
+<body>
+  <div id="flip"><img id="sprite" src="images/base.png" draggable="false" alt=""></div>
+  <div id="zzz">z Z z</div>
+  <script>
+    const sprite = document.getElementById('sprite');
+    const others = ['jpg', 'jpeg', 'webp'];
+    sprite.onerror = () => { if (others.length) sprite.src = 'images/base.' + others.shift(); };
+
+    sprite.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      sprite.setPointerCapture(e.pointerId);
+      window.pet.dragStart();
+    });
+    sprite.addEventListener('pointerup', () => window.pet.dragEnd());
+    sprite.addEventListener('pointercancel', () => window.pet.dragEnd());
+    addEventListener('contextmenu', e => { e.preventDefault(); window.pet.menu(); });
+
+    window.pet.onUpdate(({ state, dir }) => {
+      document.body.className = state;
+      document.getElementById('flip').style.transform = `scaleX(${dir})`;
+    });
+  </script>
+</body>

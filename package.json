@@ -1,0 +1,18 @@
+{
+  "name": "desktop-companion",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.8.1"
+  },
+  "dependencies": {
+    "get-windows": "^10.0.0"
+  }
+}
